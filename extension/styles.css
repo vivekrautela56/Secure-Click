@@ -1,0 +1,16 @@
+/* extension/styles.css */
+body { font-family: system-ui, Arial; color: #e5e7eb; background: #0b1220; }
+.popup body, body.popup { width: 320px; background:#0b1220; margin:0; }
+.wrap { padding: 12px; }
+h1 { font-size: 16px; margin: 0 0 8px; }
+.row { margin-top: 10px; }
+
+button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #111827; color: #e5e7eb; cursor: pointer; }
+
+.badge { padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.badge.Safe { background: #064e3b; color: #d1fae5; }
+.badge.Suspicious { background: #78350f; color: #fde68a; }
+.badge.Phishing { background: #7f1d1d; color: #fecaca; }
+
+.gauge { margin-top: 10px; }
+.url { word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }

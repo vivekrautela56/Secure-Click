@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite
+*.sqlite3
+.env
+venv/
+.venv/
+env/
+*.log
+
+# ML model artifacts (keep these only if needed)
+api/model_artifacts/*.pkl
+api/model_artifacts/*.joblib
+
+# Datasets (large files should not be tracked)
+api/data/*.csv
+data/*
+*.csv
+
+# Node / Puppeteer
+node_modules/
+package-lock.json
+
+# Chrome Extension build artifacts
+*.crx
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VSCode
+.vscode/
+
+# Backup or misc files
+*.bak
+*.tmp
+~*

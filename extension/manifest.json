@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "SecureClick – Phishing URL Detector",
+  "version": "0.2.1",
+  "description": "Real-time phishing detection using a hybrid model.",
+  "permissions": ["storage", "tabs", "webRequest", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "SecureClick", "default_popup": "popup.html" },
+  "options_page": "dashboard.html"
+}

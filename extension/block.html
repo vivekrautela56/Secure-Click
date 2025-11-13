@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecureClick – Blocked</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .container { display:flex; min-height:100vh; align-items:center; justify-content:center; }
+    .card { background:#111827; padding:24px; border-radius:16px; max-width:760px; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+    .pill { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; margin-bottom:12px; background:#7f1d1d; color:#fecaca; }
+    .meter { height:16px; border-radius:8px; background:#1f2937; overflow:hidden; margin-top:10px; }
+    .meter > div { height:100%; background:#dc2626; }
+    .controls { margin-top:14px; display:flex; gap:10px; }
+    .note { margin-top:10px; color:#f8e7d1; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="pill">PHISHING</div>
+      <h1>Access Blocked – Malicious Site Detected</h1>
+      <p>SecureClick identified this site as phishing.</p>
+
+      <p><strong>URL</strong></p>
+      <div class="url" id="block-url">(loading...)</div>
+
+      <div class="meter"><div id="block-bar"></div></div>
+      <p>Confidence: <strong id="block-confidence"></strong></p>
+
+      <div class="controls">
+        <button id="block-proceed" class="btn">Proceed Anyway</button>
+        <button id="block-report" class="btn">Report Site</button>
+        <button id="block-support" class="btn primary">Contact Support</button>
+      </div>
+
+      <p id="block-note" class="note"></p>
+      <div style="margin-top:12px;"><button id="back" class="btn primary">Go Back</button></div>
+    </div>
+  </div>
+
+  <script type="module" src="./block.js"></script>
+</body>
+</html>

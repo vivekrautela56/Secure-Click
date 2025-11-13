@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SecureClick – Warning</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg:#0b1220; --card:#111827; --muted:#94a3b8; --accent:#f59e0b;
+      --danger:#a12b2b; --warning-brown:#c77b28; --green:#3e8e41;
+    }
+    html,body { height:100%; margin:0; background:var(--bg); color:#e6eef8; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .container { display:flex; min-height:100vh; align-items:center; justify-content:center; padding:20px; }
+    .card { background:var(--card); padding:24px; border-radius:12px; width:100%; max-width:820px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+    .pill { display:inline-block; padding:6px 12px; border-radius:999px; font-size:12px; margin-bottom:12px; background:var(--warning-brown); color:#FFF8DC; font-weight:600; }
+    h1 { margin:6px 0 8px; font-size:20px; letter-spacing: -0.2px; }
+    p { margin:6px 0; color:var(--muted); }
+    .url { word-break:break-all; background:rgba(255,255,255,0.02); padding:8px; border-radius:8px; margin-top:8px; color:#dbeafe; font-size:13px; }
+    .meter { height:18px; border-radius:9px; background:#0f1724; overflow:hidden; margin-top:12px; }
+    .meter > div { height:100%; width:0%; background:var(--accent); transition:width .4s ease; }
+    .controls { display:flex; gap:12px; margin-top:18px; }
+    .btn { padding:10px 14px; border-radius:8px; border:0; cursor:pointer; font-weight:600; }
+    .btn.primary { background:#0b1220; color:#d1fae5; border:1px solid #2dd4bf; }
+    .btn[disabled] { opacity:0.6; cursor:not-allowed; }
+    .gauge-wrap { margin-top:12px; display:flex; gap:12px; align-items:center; }
+    canvas { background:transparent; display:block; border-radius:6px; }
+    #sc-note { font-size:13px; color:#f8e7d1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card" role="dialog" aria-labelledby="warning-title" aria-describedby="sc-note">
+      <div class="pill" aria-hidden="true">SUSPICIOUS</div>
+      <h1 id="warning-title">This site looks suspicious</h1>
+      <p id="sc-note">Proceed only if you are certain this site is safe. You can choose to go back or proceed at your own risk.</p>
+
+      <p><strong>URL</strong></p>
+      <div class="url" id="sc-url">(loading...)</div>
+
+      <div class="gauge-wrap" aria-hidden="false">
+        <canvas id="sc-gauge" width="360" height="160" aria-label="Confidence gauge"></canvas>
+        <div>
+          <p style="margin:0 0 6px; color:var(--muted);">Confidence</p>
+          <p id="sc-confidence" style="font-size:18px; margin:0; color:#fff;">—</p>
+        </div>
+      </div>
+
+      <div class="meter" aria-hidden="true"><div id="bar"></div></div>
+
+      <div class="controls">
+        <button id="sc-back" class="btn primary">Go Back</button>
+        <button id="sc-proceed" class="btn">Proceed Anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load module script (MV3 / CSP-compliant) -->
+  <script type="module" src="./warning.js"></script>
+</body>
+</html>
